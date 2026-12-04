@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Animon contact sheet</title>
+<style>body{background:#e8eef4;font:11px system-ui;margin:8px}#g{display:grid;grid-template-columns:repeat(12,120px);gap:4px}
+.c{background:#fff;border-radius:8px;text-align:center;padding:2px}.c canvas{width:110px;height:110px}</style></head>
+<body><div id="g"></div>
+<script type="module">
+// Dev tool: renders every animon's code art. Open tools/sheet.html?from=0&to=48 (add &shiny).
+import { DEX } from "../js/data/species.js";
+import { animonCanvas } from "../js/engine/sprites.js";
+const g = document.getElementById("g");
+const params = new URLSearchParams(location.search);
+const from = +(params.get("from") || 0), to = +(params.get("to") || 999);
+const shiny = params.has("shiny");
+for (const sp of DEX.slice(from, to)) {
+  const d = document.createElement("div"); d.className = "c";
+  d.appendChild(animonCanvas(sp.id, 220, shiny));
+  d.appendChild(document.createTextNode(`#${sp.n} ${sp.name}`));
+  g.appendChild(d);
+}
+window.done = true;
+</script></body></html>

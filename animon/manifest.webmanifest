@@ -1,0 +1,16 @@
+{
+  "name": "Animon: Legends of Wildmere",
+  "short_name": "Animon",
+  "description": "Catch, train and evolve 132 animal monsters. Plays fully offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17122b",
+  "theme_color": "#17122b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

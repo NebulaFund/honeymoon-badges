@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17122b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Animon: catch, train and evolve 132 animal monsters across the Wildmere region. Plays offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/game.css">
+<title>Animon</title>
+</head>
+<body>
+<div id="app">
+  <div id="screen">
+    <canvas id="world"></canvas>
+    <div id="battle" class="hidden"></div>
+    <div id="intro" class="hidden"><canvas class="prof" width="96" height="120"></canvas><div class="imon"></div></div>
+    <div id="banner"></div>
+    <div id="fade"></div>
+    <div id="dialog" class="hidden"><div class="text"></div><div class="next">▼</div></div>
+    <div id="choices" class="choices hidden"></div>
+  </div>
+  <div id="pad">
+    <div class="dpad" aria-label="Direction pad"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div>
+    <div class="mid"><button data-btn="menu" class="menu">MENU</button></div>
+    <div class="ab"><button data-btn="b" class="b" aria-label="B">B</button><button data-btn="a" class="a" aria-label="A">A</button></div>
+    <div id="bmenu" class="bmenu"></div>
+  </div>
+  <div id="title" class="hidden">
+    <div class="logo">ANIMON</div>
+    <div class="sub">Legends of Wildmere</div>
+    <div class="showcase"></div>
+    <div class="tbtns"></div>
+    <div class="foot">132 animons · plays offline · v1.0</div>
+  </div>
+  <div id="sheets"></div>
+  <div id="toast"></div>
+</div>
+<noscript>Animon needs JavaScript to run.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

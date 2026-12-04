@@ -10,6 +10,10 @@ An original monster-collecting RPG built for phones (tuned for the Galaxy S25), 
 
 ## Play on your phone
 
+**Live:** https://nebulafund.github.io/honeymoon-badges/animon/ (open it in Chrome on Android, then ⋮ → Add to Home screen → Install).
+
+To host your own copy:
+
 1. Host this folder on any static web host. GitHub Pages works: Settings → Pages → deploy from the `main` branch, root folder. On a free GitHub plan the repo must be public for Pages.
 2. Open the URL in **Chrome on Android** and tap **⋮ → Add to Home screen → Install**.
 3. Launch it from the home-screen icon. It runs full-screen and works offline from then on.

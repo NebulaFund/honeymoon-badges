@@ -164,16 +164,24 @@ function weakHtml(w) {
 }
 
 // ---------------------------------------------------------------- moves
-function forgetPicker(mon, newId) {
+function forgetPicker(mon, newId, so = {}) {
   return new Promise((resolve) => {
     const s = sheet(`Forget a move for ${MOVES[newId].name}?`, { cls: "forget" });
     s.body.appendChild(el("div", "note", "New move:"));
     s.body.appendChild(el("div", "newmove", moveCard(MOVES[newId])));
     s.body.appendChild(el("div", "note", "Tap a move to forget:"));
-    let done = false;
+    let done = false, asking = false;
     const rows = mon.moves.map((x, i) => {
       const b = el("button", "mbtn", moveCard(MOVES[x.id], `${x.pp}/${x.max}`));
-      b.addEventListener("click", () => { done = true; sfx("select"); s.close(i); });
+      b.addEventListener("click", async () => {
+        if (asking) return;
+        asking = true;
+        sfx("select");
+        // confirm, so a slip of the finger can't erase the wrong move
+        const ok = (await ask(`Forget ${MOVES[x.id].name} and learn ${MOVES[newId].name} instead?`, ["Yes", "No"], so)) === 0;
+        asking = false;
+        if (ok) { done = true; s.close(i); }
+      });
       s.body.appendChild(b);
       return b;
     });
@@ -199,7 +207,7 @@ export async function teachMove(mon, mvId, o = {}) {
     await say(`${name} wants to learn ${M.name}, but it already knows four moves.`, { ...so, keep: true });
     const yes = (await ask(`Forget a move to make room for ${M.name}?`, ["Yes", "No"], so)) === 0;
     if (yes) {
-      const idx = await forgetPicker(mon, mvId);
+      const idx = await forgetPicker(mon, mvId, so);
       if (idx >= 0) {
         if (o.pickOnly) return idx;
         const old = mon.moves[idx];

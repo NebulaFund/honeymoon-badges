@@ -4,8 +4,9 @@
   "description": "Catch, train and evolve 132 animal monsters. Plays fully offline.",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
   "background_color": "#17122b",
   "theme_color": "#17122b",
   "icons": [

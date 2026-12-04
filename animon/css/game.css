@@ -1,4 +1,5 @@
-/* Animon: phone-first layout. Game view on top, controls below. */
+/* Animon: phone-first layout. Portrait: game view on top, controls below.
+   Sideways: Switch-style, controls on both sides of the game view. */
 :root {
   --bg: #17122b; --panel: #231b3f; --panel2: #2e2552; --ink: #f4f0ff; --muted: #b7acd9;
   --accent: #ffcf4a; --red: #e0505a; --line: #3d3266;
@@ -34,28 +35,30 @@ body.indoors #world { filter: brightness(.45) blur(1.5px); }
 #toast { position: fixed; left: 50%; bottom: calc(var(--pad-h) + 16px); transform: translate(-50%, 30px); z-index: 70; background: #111a; backdrop-filter: blur(6px); color: #fff; padding: 10px 16px; border-radius: 20px; font-weight: 700; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; max-width: 90%; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- touch pad ---------- */
-#pad { position: relative; z-index: 5; flex: 0 0 var(--pad-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(#211a3c, #17122b); border-top: 2px solid var(--line); }
-.dpad { position: relative; width: 156px; height: 156px; justify-self: start; touch-action: none; }
+/* ---------- touch pad ----------
+   Portrait: D-pad left, A/B right, MENU alone on the bottom row.
+   Sizes follow the screen width so nothing is clipped on 360-384px-wide phones. */
+#pad { --dp: min(156px, 40vw); --abw: min(150px, 38vw); position: relative; z-index: 5; flex: 0 0 var(--pad-h); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; grid-template-areas: "dpad ab" "menu menu"; align-items: center; padding: 12px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: linear-gradient(#211a3c, #17122b); border-top: 2px solid var(--line); }
+.dpad { grid-area: dpad; position: relative; width: var(--dp); height: var(--dp); justify-self: start; touch-action: none; }
 .dpad i, .dpad b { position: absolute; background: #3b3166; border: 2px solid #4b3f80; }
-.dpad b { left: 52px; top: 52px; width: 52px; height: 52px; border-radius: 4px; border: 0; }
-.dpad .u { left: 52px; top: 0; width: 52px; height: 56px; border-radius: 12px 12px 0 0; border-bottom: 0; }
-.dpad .d { left: 52px; bottom: 0; width: 52px; height: 56px; border-radius: 0 0 12px 12px; border-top: 0; }
-.dpad .l { left: 0; top: 52px; width: 56px; height: 52px; border-radius: 12px 0 0 12px; border-right: 0; }
-.dpad .r { right: 0; top: 52px; width: 56px; height: 52px; border-radius: 0 12px 12px 0; border-left: 0; }
+.dpad b { left: 33.33%; top: 33.33%; width: 33.34%; height: 33.34%; border-radius: 4px; border: 0; }
+.dpad .u { left: 33.33%; top: 0; width: 33.34%; height: 35.9%; border-radius: 12px 12px 0 0; border-bottom: 0; }
+.dpad .d { left: 33.33%; bottom: 0; width: 33.34%; height: 35.9%; border-radius: 0 0 12px 12px; border-top: 0; }
+.dpad .l { left: 0; top: 33.33%; width: 35.9%; height: 33.34%; border-radius: 12px 0 0 12px; border-right: 0; }
+.dpad .r { right: 0; top: 33.33%; width: 35.9%; height: 33.34%; border-radius: 0 12px 12px 0; border-left: 0; }
 .dpad i::after { content: ""; position: absolute; left: 50%; top: 50%; border: 8px solid transparent; transform: translate(-50%, -50%); }
 .dpad .u::after { border-bottom-color: #8f83c4; margin-top: -4px; }
 .dpad .d::after { border-top-color: #8f83c4; margin-top: 4px; }
 .dpad .l::after { border-right-color: #8f83c4; margin-left: -4px; }
 .dpad .r::after { border-left-color: #8f83c4; margin-left: 4px; }
 .dpad[data-dir="up"] .u, .dpad[data-dir="down"] .d, .dpad[data-dir="left"] .l, .dpad[data-dir="right"] .r { background: #6a5ab0; }
-.mid { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-.menu { padding: 8px 14px; border-radius: 16px; background: #3b3166; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+.mid { grid-area: menu; display: flex; justify-content: center; padding-top: 8px; }
+.menu { padding: 9px 26px; border-radius: 16px; background: #3b3166; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
 .menu.down { background: #6a5ab0; color: #fff; }
-.ab { position: relative; justify-self: end; width: 150px; height: 140px; }
-.ab button { position: absolute; width: 70px; height: 70px; border-radius: 50%; font-size: 24px; font-weight: 900; box-shadow: 0 4px 0 rgba(0,0,0,.35); touch-action: none; }
-.ab .a { right: 0; top: 4px; background: var(--red); color: #fff; }
-.ab .b { left: 0; bottom: 4px; background: #3b3166; color: var(--muted); }
+.ab { grid-area: ab; position: relative; justify-self: end; width: var(--abw); aspect-ratio: 15 / 14; }
+.ab button { position: absolute; width: 46.7%; aspect-ratio: 1; border-radius: 50%; font-size: 24px; font-weight: 900; box-shadow: 0 4px 0 rgba(0,0,0,.35); touch-action: none; }
+.ab .a { right: 0; top: 3%; background: var(--red); color: #fff; }
+.ab .b { left: 0; bottom: 3%; background: #3b3166; color: var(--muted); }
 .ab button.down { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.35); filter: brightness(1.2); }
 body.bigpad .dpad { transform: scale(1.12); transform-origin: left center; }
 body.bigpad .ab { transform: scale(1.12); transform-origin: right center; }
@@ -244,5 +247,56 @@ textarea.code { width: 100%; min-height: 120px; border-radius: 12px; background:
 .hofrow { display: flex; gap: 12px; align-items: center; padding: 6px; border-bottom: 1px solid var(--line); }
 
 @media (min-height: 860px) { :root { --pad-h: 330px; } }
-@media (max-height: 640px) { :root { --pad-h: 240px; } .dpad { transform: scale(.85); transform-origin: left center; } .ab { transform: scale(.85); transform-origin: right center; } }
+@media (orientation: portrait) and (max-height: 640px) { :root { --pad-h: 240px; } .dpad { transform: scale(.85); transform-origin: left center; } .ab { transform: scale(.85); transform-origin: right center; } }
 @media (min-width: 700px) { #app { border-left: 2px solid var(--line); border-right: 2px solid var(--line); } }
+
+/* ---------- sideways (Switch-style) ----------
+   Phone held sideways: game screen in the middle, D-pad and MENU on the left,
+   A/B on the right. In battle the action buttons fill the right column. */
+@media (orientation: landscape) and (max-height: 600px) {
+  :root { --side: clamp(150px, 21vw, 220px); --pad-h: 0px; }
+  #app { max-width: none; border: 0; display: grid; grid-template-columns: var(--side) 1fr var(--side); grid-template-rows: 1fr auto; grid-template-areas: "dpad screen ab" "menu screen ab"; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: linear-gradient(90deg, #241c42, #17122b 18%, #17122b 82%, #241c42); }
+  #screen { grid-area: screen; border-left: 2px solid var(--line); border-right: 2px solid var(--line); }
+  #pad { display: contents; }
+  .dpad { --dp: min(150px, calc(var(--side) - 18px)); align-self: center; justify-self: center; }
+  .mid { align-self: end; padding: 0 0 16px; }
+  .ab { --abw: min(150px, calc(var(--side) - 14px)); align-self: center; justify-self: center; }
+  body.bigpad .dpad { transform-origin: center; }
+  body.bigpad .ab { transform-origin: center; }
+  .bmenu { grid-area: ab; position: relative; inset: auto; height: 100%; min-height: 0; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 8px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(90deg, #17122b, #241c42); }
+  .bbtn { font-size: 18px; }
+  .bbtn.back { max-height: 38px; font-size: 14px; }
+  .bmenu.moves .bbtn { padding: 5px 9px; gap: 1px; }
+  .bbtn .mname { font-size: 15px; }
+  .bbtn .mmeta { font-size: 10.5px; }
+  #toast { bottom: 14px; }
+  .sheet { left: calc(var(--side) + env(safe-area-inset-left)); right: calc(var(--side) + env(safe-area-inset-right)); max-width: none; margin: 0; padding-top: env(safe-area-inset-top); }
+  .sheet-head { min-height: 48px; padding: 6px 10px; }
+  .dexgrid, .pcgrid { grid-template-columns: repeat(4, 1fr); }
+  .mgrid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mtile { padding: 12px 6px; gap: 4px; font-size: 15px; }
+  .mtile i { width: 30px; height: 30px; }
+  .sumhead .hero { width: 96px; height: 96px; }
+
+  /* dialog and battle sized for a short, wide screen */
+  #dialog { min-height: 74px; padding: 9px 14px 11px; font-size: 15.5px; }
+  .choices { bottom: 86px; max-height: 70%; }
+  .spot.foe { right: 5%; top: 2vh; width: min(38%, 52vh); max-width: none; }
+  .spot.me { left: 3%; bottom: 80px; width: min(40%, 55vh); max-width: none; }
+  .spot.center { right: 50%; top: 6%; width: min(50%, 62vh); }
+  .info { width: 46%; padding: 4px 9px 6px; }
+  .info.foe { top: 3vh; }
+  .info.me { bottom: 88px; }
+  .info .nm { font-size: 14px; }
+  .lvpanel { width: 46%; font-size: 12.5px; padding: 6px 9px; }
+
+  /* title: logo and animons on the left, buttons on the right */
+  #title { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; grid-template-areas: "logo btns" "sub btns" "show btns"; align-content: center; justify-items: center; align-items: center; gap: 6px 24px; padding: 16px max(24px, env(safe-area-inset-right)) 30px max(24px, env(safe-area-inset-left)); }
+  .logo { grid-area: logo; font-size: 50px; }
+  .sub { grid-area: sub; }
+  .showcase { grid-area: show; margin: 8px 0 0; flex-wrap: nowrap; }
+  .showcase canvas { width: min(56px, 7.5vw) !important; height: min(56px, 7.5vw) !important; }
+  .tbtns { grid-area: btns; width: min(300px, 100%); }
+  #intro { padding-bottom: 84px; }
+  #intro .prof { width: 112px; height: 140px; }
+}

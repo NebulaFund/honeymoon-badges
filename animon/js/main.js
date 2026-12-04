@@ -53,7 +53,10 @@ async function run(fn) {
 function persist() {
   const S = st(), p = world.player;
   S.map = world.map.id; S.x = p.x; S.y = p.y; S.dir = p.dir;
-  save();
+  if (!save() && !persist.warned) {
+    persist.warned = true;
+    toast("This view can't auto-save. Use MENU → Save → Copy save code to keep progress.", 7000);
+  }
 }
 
 function refreshWorld() {

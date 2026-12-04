@@ -67,6 +67,7 @@ body.bigpad .ab { transform: scale(1.12); transform-origin: right center; }
 .bbtn.sel { outline: 3px solid var(--accent); }
 .bbtn.disabled { opacity: .4; }
 .bbtn.back { grid-column: 1 / -1; flex: none; font-size: 15px; background: transparent; border-color: transparent; color: var(--muted); max-height: 44px; }
+.bbtn .sublbl { font-size: 12px; font-weight: 700; opacity: .9; }
 .bbtn.act.fight { background: #c8423a; border-color: #e46a5c; }
 .bbtn.act.bag { background: #c98a1e; border-color: #e8b04a; }
 .bbtn.act.party { background: #3a9a50; border-color: #5cc070; }

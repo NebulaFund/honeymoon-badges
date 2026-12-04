@@ -373,12 +373,19 @@ class Scene {
     const me = b.mon(0);
     // record sightings of each foe sent out
     markSeen(b.mon(1).sp);
+    const st = game.state;
+    if (b.wild && !st.flags.tip_catch && Object.keys(st.bag).some((id) => ITEMS[id]?.kind === "orb")) {
+      st.flags.tip_catch = true;
+      await say(["Tip: to catch a wild animon, first weaken it with attacks.", "Then tap Bag → Orbs and throw an orb. Lower HP, sleep or paralysis make it much easier!"], { battle: true });
+    }
     for (;;) {
       this.renderInfo(0, false); this.renderInfo(1, false);
       this.showPrompt(`What will ${displayName(me)} do?`);
+      const orbs = Object.entries(st.bag).filter(([id]) => ITEMS[id]?.kind === "orb").reduce((a, [, n]) => a + n, 0);
+      const bagLabel = b.wild ? `Bag<small class="sublbl">Catch · ${orbs} orb${orbs === 1 ? "" : "s"}</small>` : "Bag";
       const i = await this.grid([
-        { html: "Fight", cls: "act fight" }, { html: "Bag", cls: "act bag" },
-        { html: "Animon", cls: "act party" }, { html: b.trainer ? "Run" : "Run", cls: "act run" + (b.trainer ? " dim" : "") },
+        { html: "Fight", cls: "act fight" }, { html: bagLabel, cls: "act bag" },
+        { html: "Animon", cls: "act party" }, { html: "Run", cls: "act run" + (b.trainer ? " dim" : "") },
       ], { cancel: false, start: this.lastAct || 0 });
       this.lastAct = i;
       if (i === 0) {

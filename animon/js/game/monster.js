@@ -7,8 +7,10 @@ import { ITEMS, UNIVERSAL_MOVES } from "../data/items.js";
 // last longer: HP is roughly doubled and both defenses get a bump.
 // The HP multiplier grows with level because stronger moves unlock as animons level up;
 // this keeps a typical 1v1 at roughly 6-10 turns from the first route to the League.
-export const BALANCE = { HP_BASE: 1.3, HP_PER_LVL: 0.055, HP_CAP: 5, DEF_MULT: 1.12, XP_MULT: 1.4, SHINY_ODDS: 512 };
-export const hpMult = (L) => Math.min(BALANCE.HP_CAP, BALANCE.HP_BASE + BALANCE.HP_PER_LVL * L);
+// From Lv 45 the strongest moves unlock, so HP gets an extra late-game boost (LATE_*).
+export const BALANCE = { HP_BASE: 1.3, HP_PER_LVL: 0.055, HP_CAP: 5, LATE_START: 45, LATE_PER_LVL: 0.33, LATE_MAX: 2, DEF_MULT: 1.12, XP_MULT: 1.4, SHINY_ODDS: 512 };
+export const hpMult = (L) => Math.min(BALANCE.HP_CAP, BALANCE.HP_BASE + BALANCE.HP_PER_LVL * L)
+  + Math.min(BALANCE.LATE_MAX, Math.max(0, L - BALANCE.LATE_START) * BALANCE.LATE_PER_LVL);
 
 export const STAT_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"];
 export const STAT_LABELS = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"];

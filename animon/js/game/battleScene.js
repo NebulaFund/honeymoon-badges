@@ -26,8 +26,8 @@ function build() {
   const root = $("#battle");
   root.innerHTML = `
     <div class="bbg"></div>
-    <div class="spot foe"><div class="plat"></div><canvas class="mon" width="192" height="192"></canvas><canvas class="trainer" width="64" height="80"></canvas><canvas class="orb" width="16" height="16"></canvas></div>
-    <div class="spot me"><div class="plat"></div><canvas class="mon" width="192" height="192"></canvas></div>
+    <div class="spot foe"><div class="plat"></div><canvas class="mon" width="384" height="384"></canvas><canvas class="trainer" width="64" height="80"></canvas><canvas class="orb" width="16" height="16"></canvas></div>
+    <div class="spot me"><div class="plat"></div><canvas class="mon" width="384" height="384"></canvas></div>
     <div class="info foe"><div class="row"><span class="nm"></span><span class="lv"></span></div><div class="row sub"><span class="types"></span><span class="st"></span></div><div class="bar"><i></i></div></div>
     <div class="info me"><div class="row"><span class="nm"></span><span class="lv"></span></div><div class="row sub"><span class="types"></span><span class="st"></span></div><div class="bar"><i></i></div><div class="hpnum"></div><div class="xp"><i></i></div></div>
     <div class="fx"></div>
@@ -50,7 +50,7 @@ const animOn = () => game.state.options.battleAnim !== false;
 function drawMon(cv, mon) {
   const g = cv.getContext("2d");
   g.clearRect(0, 0, cv.width, cv.height);
-  g.drawImage(animonCanvas(mon.sp, 192, mon.shiny), 0, 0, cv.width, cv.height);
+  g.drawImage(animonCanvas(mon.sp, cv.width, mon.shiny, true), 0, 0, cv.width, cv.height);
   cv.dataset.uid = mon.uid;
 }
 
@@ -540,8 +540,8 @@ async function evolutionInner(mon, toId) {
   const g = cv.getContext("2d");
   let delay = 420;
   for (let i = 0; i < 14 && !cancelled; i++) {
-    g.clearRect(0, 0, 192, 192);
-    g.drawImage(animonCanvas(i % 2 ? toId : mon.sp, 192, mon.shiny), 0, 0);
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.drawImage(animonCanvas(i % 2 ? toId : mon.sp, cv.width, mon.shiny, true), 0, 0);
     cv.style.filter = "brightness(0) invert(1) drop-shadow(0 0 12px #fff)";
     sfx("move");
     await sleep(delay);

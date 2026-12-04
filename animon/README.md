@@ -18,7 +18,7 @@ Controls: D-pad to move (hold **B** to run), **A** to talk, interact and confirm
 
 ## Custom artwork
 
-Every animon is drawn in code until you add your own images. See [`ANIMONS.md`](ANIMONS.md) for the full roster with an image prompt for each animon, and [`art/animons/README.md`](art/animons/README.md) for the file format. Drop `art/animons/<id>.png` files in and they replace the code art automatically.
+All 132 animons have painted artwork in [`art/animons/`](art/animons/). Any animon without an image falls back to its built-in code-drawn art. See [`ANIMONS.md`](ANIMONS.md) for the full roster with an image prompt for each animon, and [`art/animons/README.md`](art/animons/README.md) for the file format. Replace any `art/animons/<id>.png` and the game picks it up automatically.
 
 ## Project layout
 

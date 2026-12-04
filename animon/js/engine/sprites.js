@@ -800,17 +800,21 @@ export function drawSpec(ctx, spec, px) {
 }
 
 // Renders (or fetches from cache) a canvas of the animon at `px` pixels square.
-export function animonCanvas(spId, px, shiny = false) {
-  const key = `${spId}|${px}|${shiny ? 1 : 0}`;
+// `sized` (battle view) shrinks artwork of small species so evolutions visibly grow;
+// icons and the Animondex show every animon at full size.
+export function animonCanvas(spId, px, shiny = false, sized = false) {
+  const key = `${spId}|${px}|${shiny ? 1 : 0}|${sized ? 1 : 0}`;
   if (cache.has(key)) return cache.get(key);
   const cv = document.createElement("canvas");
   cv.width = cv.height = px;
   const ctx = cv.getContext("2d");
   const img = imageCache.get(spId);
   if (img && img !== true && img.complete && img.naturalWidth) {
-    // fit the user's artwork inside the square
-    const r = Math.min(px / img.naturalWidth, px / img.naturalHeight);
+    // fit the user's artwork inside the square, feet on the bottom edge
+    const k = sized ? 0.74 + (Math.min(1.35, Math.max(0.55, specFor(spId).size)) - 0.55) * 0.325 : 1;
+    const r = Math.min(px / img.naturalWidth, px / img.naturalHeight) * k;
     const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    ctx.imageSmoothingQuality = "high";
     if (shiny) ctx.filter = "hue-rotate(150deg) saturate(1.2)";
     ctx.drawImage(img, (px - w) / 2, px - h, w, h);
     ctx.filter = "none";

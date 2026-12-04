@@ -42,6 +42,7 @@ G.debug = {
   item: (id, n = 1) => addItem(id, n),
   heal: () => healParty(),
   handlers: () => handlerStack(),
+  seeAll: () => { for (const s of DEX) game.state.dex.seen[s.id] = true; },
 };
 
 async function run(fn) {

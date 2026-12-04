@@ -1,5 +1,5 @@
 // Offline support: precache the game, then serve from cache and refresh in the background.
-const VERSION = "animon-v1";
+const VERSION = "animon-v2";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/game.css",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",

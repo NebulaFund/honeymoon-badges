@@ -10,6 +10,7 @@ import { game, save, takeItem, addItem, itemCount, dexCounts, exportSave, import
 import { say, choose, ask, yesNo, toast, sheet, el, esc, prompt, hideDialog } from "./ui.js";
 import { animonCanvas } from "../engine/sprites.js";
 import { sfx, refreshMusic } from "../engine/audio.js";
+import { screenPref, setScreenPref } from "../engine/screen.js";
 import { evolutionScene, STATUS_LABEL, STATUS_COLOR } from "./battleScene.js";
 import { GYMS } from "../data/maps.js";
 
@@ -546,8 +547,9 @@ export function optionsMenu() {
   row("Sound effects", ["Off", "On"], () => (o.sfx ? 1 : 0), (v) => (o.sfx = !!v));
   row("Battle animations", ["Off", "On"], () => (o.battleAnim === false ? 0 : 1), (v) => (o.battleAnim = !!v));
   row("Battle style", ["Switch", "Set"], () => (o.battleStyle === "set" ? 1 : 0), (v) => (o.battleStyle = v ? "set" : "switch"));
+  row("Screen", ["Sideways", "Upright"], () => (screenPref() === "upright" ? 1 : 0), (v) => setScreenPref(v ? "upright" : "sideways"));
   row("Controls size", ["Normal", "Large"], () => (o.bigPad ? 1 : 0), (v) => { o.bigPad = !!v; document.body.classList.toggle("bigpad", !!v); });
-  s.body.appendChild(el("div", "note", "Battle style “Switch” offers a free swap when a trainer sends out their next animon."));
+  s.body.appendChild(el("div", "note", "Battle style “Switch” offers a free swap when a trainer sends out their next animon. Screen “Sideways” turns the game to full screen, held like a handheld console."));
   navList(s, () => rows);
   return s.closed.then(() => save());
 }

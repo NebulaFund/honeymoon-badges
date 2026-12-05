@@ -7,6 +7,7 @@ import { isGrass, isSolidTile, charCanvas, LOOKS } from "./engine/tiles.js";
 import { initInput, pushHandler, popHandler, handlerStack } from "./engine/input.js";
 import { loadArtwork, animonCanvas } from "./engine/sprites.js";
 import { sfx, music, unlockAudio } from "./engine/audio.js";
+import { initScreen } from "./engine/screen.js";
 import { game, newState, save, load, hasSave, importSave, addItem, itemCount, addToParty, healParty, checkCond, markCaught } from "./game/state.js";
 import { createMon, displayName, isNight, levelEvolution, addBond } from "./game/monster.js";
 import { say, ask, yesNo, toast, fade, sleep, prompt, el, esc, sheet, hideDialog } from "./game/ui.js";
@@ -430,7 +431,15 @@ function frame(t) {
 async function boot() {
   initInput($("#pad"));
   $("#pad").addEventListener("pointerdown", () => unlockAudio(), { once: true });
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  initScreen();
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    // when a new version finishes downloading, switch to it right away if we're still on the title screen
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hadController && !$("#title").classList.contains("hidden") && !game.state) location.reload();
+    });
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
   loadArtwork(DEX.map((s) => s.id));
   document.addEventListener("visibilitychange", () => { if (document.hidden && world && st()) persist(); });
   window.addEventListener("pagehide", () => { if (world && st()) persist(); });

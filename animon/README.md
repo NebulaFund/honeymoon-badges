@@ -20,6 +20,8 @@ To host your own copy:
 
 Controls: D-pad to move (hold **B** to run), **A** to talk, interact and confirm, **B** to go back, **MENU** for your party, bag, Animondex, save and options. In battle, the controls turn into big Fight / Bag / Animon / Run buttons. A keyboard also works (arrows/WASD, Z = A, X = B, M = menu).
 
+The game is played sideways, like a handheld console: on a phone, the first tap turns it full screen and locks it to landscape (D-pad on the left, A/B on the right). Prefer holding it upright? MENU → Options → Screen → Upright.
+
 ## Custom artwork
 
 All 132 animons have painted artwork in [`art/animons/`](art/animons/). Any animon without an image falls back to its built-in code-drawn art. See [`ANIMONS.md`](ANIMONS.md) for the full roster with an image prompt for each animon, and [`art/animons/README.md`](art/animons/README.md) for the file format. Replace any `art/animons/<id>.png` and the game picks it up automatically.
